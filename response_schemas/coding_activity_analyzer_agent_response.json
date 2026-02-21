@@ -1,0 +1,56 @@
+{
+  "agent_name": "Coding Activity Analyzer Agent",
+  "agent_id": "69995f6e0ab3a50ca248542e",
+  "description": "Retrieves GitHub repositories, recent commits, and language stats to assess coding frequency and identify weak areas",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "coding_stats": {
+      "total_repos": "number",
+      "total_commits": "number",
+      "active_days": "number",
+      "current_streak": "number",
+      "languages": [
+        {
+          "name": "string",
+          "percentage": "number"
+        }
+      ]
+    },
+    "skill_assessment": [
+      {
+        "skill": "string",
+        "score": "number",
+        "evidence": "string"
+      }
+    ],
+    "weak_areas": ["string"],
+    "strong_areas": ["string"],
+    "recommendations": "string"
+  },
+  "example_response": {
+    "coding_stats": {
+      "total_repos": 0,
+      "total_commits": 0,
+      "active_days": 0,
+      "current_streak": 0,
+      "languages": [
+        {
+          "name": "sample string",
+          "percentage": 0
+        }
+      ]
+    },
+    "skill_assessment": [
+      {
+        "skill": "sample string",
+        "score": 0,
+        "evidence": "sample string"
+      }
+    ],
+    "weak_areas": ["sample string"],
+    "strong_areas": ["sample string"],
+    "recommendations": "sample string"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "agent_name": "Placement Prep Coordinator",
+  "agent_id": "69995f8e0ab3a50ca2485439",
+  "description": "Coordinates email analysis and coding activity analysis, aggregates findings to generate a structured, personalized weekly preparation plan",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "placement_calendar": [
+      {
+        "company": "string",
+        "date": "string",
+        "role": "string",
+        "eligibility": "string",
+        "status": "string",
+        "urgency": "string"
+      }
+    ],
+    "skill_radar": [
+      {
+        "skill": "string",
+        "score": "number",
+        "status": "string"
+      }
+    ],
+    "weekly_plan": [
+      {
+        "week_number": "number",
+        "theme": "string",
+        "days": [
+          {
+            "day": "string",
+            "topic": "string",
+            "tasks": "string",
+            "resources": "string",
+            "estimated_hours": "number"
+          }
+        ],
+        "milestone": "string"
+      }
+    ],
+    "overall_readiness_score": "number",
+    "key_insights": [
+      "string"
+    ],
+    "next_actions": [
+      "string"
+    ],
+    "coding_stats": {
+      "total_repos": "number",
+      "total_commits": "number",
+      "current_streak": "number",
+      "top_languages": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "placement_calendar": [
+      {
+        "company": "sample string",
+        "date": "sample string",
+        "role": "sample string",
+        "eligibility": "sample string",
+        "status": "sample string",
+        "urgency": "sample string"
+      }
+    ],
+    "skill_radar": [
+      {
+        "skill": "sample string",
+        "score": 0,
+        "status": "sample string"
+      }
+    ],
+    "weekly_plan": [
+      {
+        "week_number": 0,
+        "theme": "sample string",
+        "days": [
+          {
+            "day": "sample string",
+            "topic": "sample string",
+            "tasks": "sample string",
+            "resources": "sample string",
+            "estimated_hours": 0
+          }
+        ],
+        "milestone": "sample string"
+      }
+    ],
+    "overall_readiness_score": 0,
+    "key_insights": [
+      "sample string"
+    ],
+    "next_actions": [
+      "sample string"
+    ],
+    "coding_stats": {
+      "total_repos": 0,
+      "total_commits": 0,
+      "current_streak": 0,
+      "top_languages": [
+        "sample string"
+      ]
+    }
+  }
+}

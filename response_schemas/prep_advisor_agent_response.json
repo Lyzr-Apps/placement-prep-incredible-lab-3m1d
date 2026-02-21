@@ -1,0 +1,34 @@
+{
+  "agent_name": "Prep Advisor Agent",
+  "agent_id": "69995f8e938bc0103dbe0c4d",
+  "description": "Conversational agent that answers student questions about their preparation plan, suggests resources, provides interview tips, and offers motivational guidance",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "message": "string",
+    "suggestions": [
+      "string"
+    ],
+    "resources": [
+      {
+        "title": "string",
+        "url": "string",
+        "type": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "message": "sample string",
+    "suggestions": [
+      "sample string"
+    ],
+    "resources": [
+      {
+        "title": "sample string",
+        "url": "sample string",
+        "type": "sample string"
+      }
+    ]
+  }
+}

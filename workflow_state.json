@@ -1,0 +1,55 @@
+{
+  "app_name": "PlacementPrep AI",
+  "pattern": "manager-subagent-hybrid",
+  "status": "agents_created",
+  "agents": {
+    "placement_prep_coordinator": {
+      "agent_id": "69995f8e0ab3a50ca2485439",
+      "name": "Placement Prep Coordinator",
+      "type": "manager",
+      "node_id": "manager_agent",
+      "managed_agents": [
+        "69995f6d938bc0103dbe0c4b",
+        "69995f6e0ab3a50ca248542e"
+      ]
+    },
+    "email_analyzer_agent": {
+      "agent_id": "69995f6d938bc0103dbe0c4b",
+      "name": "Email Analyzer Agent",
+      "type": "sub-agent",
+      "node_id": "email_agent",
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_FETCH_EMAILS"]
+        }
+      ]
+    },
+    "coding_activity_analyzer_agent": {
+      "agent_id": "69995f6e0ab3a50ca248542e",
+      "name": "Coding Activity Analyzer Agent",
+      "type": "sub-agent",
+      "node_id": "coding_agent",
+      "tools": [
+        {
+          "tool_name": "github",
+          "tool_source": "composio",
+          "action_names": ["GITHUB_ACTIVITY_LIST_REPO_S_STARRED_BY_AUTHENTICATED_USER"]
+        }
+      ]
+    },
+    "prep_advisor_agent": {
+      "agent_id": "69995f8e938bc0103dbe0c4d",
+      "name": "Prep Advisor Agent",
+      "type": "independent",
+      "node_id": "advisor_agent"
+    }
+  },
+  "agent_ids": [
+    "69995f8e0ab3a50ca2485439",
+    "69995f6d938bc0103dbe0c4b",
+    "69995f6e0ab3a50ca248542e",
+    "69995f8e938bc0103dbe0c4d"
+  ]
+}

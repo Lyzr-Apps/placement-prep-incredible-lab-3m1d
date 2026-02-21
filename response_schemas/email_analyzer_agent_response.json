@@ -1,0 +1,48 @@
+{
+  "agent_name": "Email Analyzer Agent",
+  "agent_id": "69995f6d938bc0103dbe0c4b",
+  "description": "Fetches and analyzes placement-related emails from Gmail to build a placement calendar",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "upcoming_drives": [
+      {
+        "company": "string",
+        "date": "string",
+        "role": "string",
+        "eligibility": "string",
+        "status": "string",
+        "registration_deadline": "string"
+      }
+    ],
+    "recent_results": [
+      {
+        "company": "string",
+        "result": "string",
+        "date": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "upcoming_drives": [
+      {
+        "company": "sample string",
+        "date": "sample string",
+        "role": "sample string",
+        "eligibility": "sample string",
+        "status": "sample string",
+        "registration_deadline": "sample string"
+      }
+    ],
+    "recent_results": [
+      {
+        "company": "sample string",
+        "result": "sample string",
+        "date": "sample string"
+      }
+    ],
+    "summary": "sample string"
+  }
+}

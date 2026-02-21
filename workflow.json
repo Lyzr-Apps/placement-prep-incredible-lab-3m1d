@@ -1,0 +1,162 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Student Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Placement Prep Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69995f8e0ab3a50ca2485439",
+        "agent_type": "manager",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "top_p": 1,
+        "managed_agents": [
+          "69995f6d938bc0103dbe0c4b",
+          "69995f6e0ab3a50ca248542e"
+        ]
+      },
+      {
+        "id": "email_agent",
+        "type": "Agent",
+        "label": "Email Analyzer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69995f6d938bc0103dbe0c4b",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tools": [
+          {
+            "tool_name": "gmail",
+            "tool_source": "composio",
+            "action_names": ["GMAIL_FETCH_EMAILS"]
+          }
+        ]
+      },
+      {
+        "id": "coding_agent",
+        "type": "Agent",
+        "label": "Coding Activity Analyzer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69995f6e0ab3a50ca248542e",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tools": [
+          {
+            "tool_name": "github",
+            "tool_source": "composio",
+            "action_names": ["GITHUB_ACTIVITY_LIST_REPO_S_STARRED_BY_AUTHENTICATED_USER"]
+          }
+        ]
+      },
+      {
+        "id": "advisor_agent",
+        "type": "Agent",
+        "label": "Prep Advisor Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69995f8e938bc0103dbe0c4d",
+        "agent_type": "independent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.5,
+        "top_p": 0.95
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Preparation Plan Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "manager_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "email_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "coding_agent"
+      },
+      {
+        "source": "email_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "coding_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "input_node",
+        "target": "advisor_agent"
+      }
+    ]
+  },
+  "agents": {
+    "placement_prep_coordinator": {
+      "agent_id": "69995f8e0ab3a50ca2485439",
+      "name": "Placement Prep Coordinator",
+      "type": "manager",
+      "description": "Coordinates email analysis and coding activity analysis, aggregates findings to generate a structured, personalized weekly preparation plan",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69995f6d938bc0103dbe0c4b",
+        "69995f6e0ab3a50ca248542e"
+      ],
+      "response_schema_file": "response_schemas/placement_prep_coordinator_response.json"
+    },
+    "email_analyzer_agent": {
+      "agent_id": "69995f6d938bc0103dbe0c4b",
+      "name": "Email Analyzer Agent",
+      "type": "sub-agent",
+      "description": "Fetches and analyzes placement-related emails from Gmail to build a placement calendar",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_FETCH_EMAILS"],
+      "response_schema_file": "response_schemas/email_analyzer_agent_response.json"
+    },
+    "coding_activity_analyzer_agent": {
+      "agent_id": "69995f6e0ab3a50ca248542e",
+      "name": "Coding Activity Analyzer Agent",
+      "type": "sub-agent",
+      "description": "Retrieves GitHub repositories, recent commits, and language stats to assess coding frequency and identify weak areas",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GITHUB_ACTIVITY_LIST_REPO_S_STARRED_BY_AUTHENTICATED_USER"],
+      "response_schema_file": "response_schemas/coding_activity_analyzer_agent_response.json"
+    },
+    "prep_advisor_agent": {
+      "agent_id": "69995f8e938bc0103dbe0c4d",
+      "name": "Prep Advisor Agent",
+      "type": "independent",
+      "description": "Conversational agent for preparation guidance, resources, and interview tips",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "response_schema_file": "response_schemas/prep_advisor_agent_response.json"
+    }
+  }
+}
